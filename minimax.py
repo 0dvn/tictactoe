@@ -52,16 +52,16 @@ def calc_table(table, depth):
             'O': -1
         }[eval_table(table)]
     else:
-        minmax = -1 if depth % 2 == 0 else 1
+        minmax = 1 if depth % 2 == 0 else -1
 
         for i in range(9):
             if table[i] == ' ':
                 potential_move = table[:]
                 potential_move[i] = 'X' if (depth + 1) % 2 == 0 else 'O'
                 calc_table(potential_move, depth + 1)
-                if depth % 2 == 0 and table_score[''.join(potential_move)] > minmax:
+                if depth % 2 == 0 and table_score[''.join(potential_move)] < minmax:
                     minmax = table_score[''.join(potential_move)]
-                elif depth % 2 == 1 and minmax > table_score[''.join(potential_move)]:
+                elif depth % 2 == 1 and table_score[''.join(potential_move)] > minmax:
                     minmax = table_score[''.join(potential_move)]
         
         table_score[''.join(table)] = minmax
